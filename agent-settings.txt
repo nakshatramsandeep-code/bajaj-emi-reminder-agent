@@ -1,0 +1,29 @@
+Agent: Bajaj Finance - EMI Reminder
+Agent ID: 9f17dbff-416e-4e1c-a91f-5021c9863a1d
+Read from the live agent on 23 Dec 2026.
+
+Welcome message: Hello, I am calling from Bajaj Finance. May I know your name, please?
+LLM: Gemma 4 26B, temperature 0.3, 250 tokens
+Languages: English (default), Hindi on request or auto-detect
+Keywords: Bajaj Finance, Sanjay Kulkarni, Rekha Menon, Manoj Tiwari, EMI, loan ID
+Tools: verify_loan, record_promise_to_pay, send_payment_link (tools/), Transfer Call (number set in Bolna)
+
+Engine: endpointing 700 ms, linear delay 900 ms, words before interrupting 2,
+user online check 10 s, hang up on silence 15 s, total timeout 300 s
+Calling: noise cancellation off, ambient noise office-ambience, telephony Vobiz
+
+Noise fix, NOT applied on the live agent at the time of this export:
+  words before interrupting 4, noise cancellation on (85%), ambient noise None,
+  and this prompt section placed before "# Failures":
+
+# Background noise
+The line may pick up other people, a television or side talk. If what you hear has nothing to do with your last question or this loan, do not act on it. Reply only: Sorry, could you repeat that? It is never a request for a person, a hardship, a dispute, an answer of yes or no, or a tool failure, so never transfer or end the call because of it. Change language only when the caller clearly asks you to or speaks whole sentences to you in that language. If the caller asks you to repeat, say your last full sentence again.
+
+Hangup using a prompt:
+Decide if this Bajaj Finance EMI reminder call is finished. It is finished only when one of these is true and the agent has already said its closing line or goodbye:
+1. The person is not the borrower and a call-back time was asked and answered or declined.
+2. The EMI is already paid and the borrower has been thanked.
+3. A promise to pay or a payment link has been completed, its result was spoken, and the borrower said they need nothing else or said goodbye.
+4. Verification failed twice, or no real name was given after three tries, or the name did not match, and the agent has ended politely.
+5. The borrower clearly says goodbye or asks to end the call.
+It is NOT finished when the borrower says yes, okay, haan or thank you in the middle of verification, a read back, a tool call or a question from the agent. It is NOT finished while a tool is running, while the agent is waiting for an answer, or during a transfer to a human. If unsure, the call is not finished.
